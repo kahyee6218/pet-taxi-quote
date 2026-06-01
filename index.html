@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐾 Pet Taxi Quote — MyPawcation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-light: #fff7ed;
+      --amber: #fbbf24;
+      --amber-light: #fffbeb;
+      --purple: #8b5cf6;
+      --purple-light: #f5f3ff;
+      --green: #10b981;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-400: #94a3b8;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --radius-sm: 12px;
+      --radius: 16px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow: 0 4px 16px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.04);
+      --shadow-lg: 0 20px 50px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.06);
+      --shadow-xl: 0 25px 60px rgba(249,115,22,0.15);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #fef7ed 0%, #fff5ed 30%, #fef2f2 70%, #fdf6ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Subtle background circles */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(249,115,22,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -150px; left: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(139,92,246,0.05) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg), var(--shadow-xl);
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.8);
+      animation: fadeIn 0.5s ease-out;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
+      color: white;
+      padding: 32px 28px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -20px; left: 50px;
+      width: 80px; height: 80px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .header-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-paw {
+      width: 52px; height: 52px;
+      background: white;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .logo-paw img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    .header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    .header p { font-size: 12px; opacity: 0.8; font-weight: 500; margin-top: 2px; }
+
+    .body { padding: 24px 28px 28px; }
+
+    /* ── Section title ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-400);
+      margin-bottom: 14px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--slate-200);
+      border-radius: 1px;
+    }
+
+    /* ── Dog cards ── */
+    .pets-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pet-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border: 1.5px solid #f1f5f9;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      transition: all 0.2s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .pet-card:hover {
+      border-color: #fed7aa;
+      box-shadow: 0 0 0 1px rgba(249,115,22,0.15), var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+    .pet-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      border-radius: 0 2px 2px 0;
+    }
+    .pet-card.small::before { background: #fbbf24; }
+    .pet-card.medium::before { background: #f97316; }
+    .pet-card.large::before { background: #dc2626; }
+
+    .pet-info { display: flex; align-items: center; gap: 14px; }
+    .pet-avatar {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+    }
+    .pet-card.small .pet-avatar { background: #fef3c7; }
+    .pet-card.medium .pet-avatar { background: #ffedd5; }
+    .pet-card.large .pet-avatar { background: #fee2e2; }
+
+    .pet-name { font-weight: 700; font-size: 15px; color: var(--slate-800); }
+    .pet-price { font-size: 12px; color: var(--orange-dark); font-weight: 600; margin-top: 1px; }
+
+    /* ── Counter buttons ── */
+    .counter { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .counter button {
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .counter .minus {
+      background: var(--slate-100); color: var(--slate-400);
+      font-size: 22px;
+    }
+    .counter .minus:hover { background: var(--slate-200); color: var(--slate-600); transform: scale(1.05); }
+    .counter .minus:active { transform: scale(0.95); }
+    .counter .count {
+      font-size: 18px; font-weight: 800; min-width: 36px; text-align: center;
+      color: var(--slate-900);
+    }
+    .counter .plus {
+      background: var(--orange); color: white;
+      box-shadow: 0 2px 8px rgba(249,115,22,0.3);
+    }
+    .counter .plus:hover { background: var(--orange-dark); transform: scale(1.05); box-shadow: 0 4px 12px rgba(249,115,22,0.4); }
+    .counter .plus:active { transform: scale(0.95); }
+    .zero .count { color: #d1d5db; }
+
+    /* ── Route Section ── */
+    .route-card {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 4px;
+    }
+    .base-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: white;
+      border: 1px solid #fcd34d;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 13px; font-weight: 700; color: #92400e;
+      margin-bottom: 16px;
+    }
+
+    /* ── Address inputs ── */
+    .addr-group { position: relative; margin-bottom: 10px; }
+    .addr-group label {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; color: #78716c;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .addr-group input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid white;
+      border-radius: var(--radius-sm); font-size: 14px; font-family: 'Inter', sans-serif;
+      outline: none; background: white;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .addr-group input:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(249,115,22,0.12), var(--shadow-sm);
+    }
+    .addr-group input::placeholder { color: #cbd5e1; }
+    .addr-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .addr-dot.pickup { background: var(--green); }
+    .addr-dot.dropoff { background: var(--orange); }
+
+    /* ── Autocomplete ── */
+    .autocomplete-dropdown {
+      position: absolute; top: 100%; left: 0; right: 0; z-index: 20;
+      background: white; border: 1px solid var(--slate-200); border-top: none;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      max-height: 200px; overflow-y: auto;
+      box-shadow: var(--shadow-lg); display: none;
+    }
+    .autocomplete-dropdown.show { display: block; }
+    .autocomplete-item {
+      padding: 12px 14px; cursor: pointer; font-size: 13px;
+      border-bottom: 1px solid var(--slate-100);
+      display: flex; align-items: center; gap: 10px;
+      transition: background 0.12s;
+    }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:hover, .autocomplete-item.active { background: var(--orange-light); }
+    .autocomplete-item .pin { font-size: 14px; flex-shrink: 0; }
+    .autocomplete-item .addr-text { color: var(--slate-800); }
+    .autocomplete-item .addr-text small { display: block; color: var(--slate-400); font-size: 11px; margin-top: 2px; }
+
+    /* ── Calculate button ── */
+    .btn-main {
+      width: 100%; padding: 13px; border: none; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif;
+      background: var(--slate-900); color: white;
+      transition: all 0.2s ease;
+      margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-main:hover:not(:disabled) { background: #000; transform: translateY(-1px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .btn-main:active:not(:disabled) { transform: translateY(0); }
+    .btn-main:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .calc-msg { margin-top: 10px; font-size: 12px; }
+    .msg-bubble {
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+    }
+    .msg-bubble.info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .msg-bubble.error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .msg-bubble.success { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+
+    /* ── Options ── */
+    .options-row {
+      display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;
+    }
+    .option-chip {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; cursor: pointer;
+      background: white; border: 1.5px solid var(--slate-200);
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      font-weight: 600; color: var(--slate-600);
+      transition: all 0.2s ease; font-family: 'Inter', sans-serif;
+    }
+    .option-chip:hover { border-color: #d1d5db; background: var(--slate-50); }
+    .option-chip input[type="checkbox"] { accent-color: var(--orange); width: 16px; height: 16px; }
+    .option-chip .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 700; }
+    .badge-vet { background: #fff7ed; color: #ea580c; }
+    .badge-pb { background: var(--purple-light); color: var(--purple); }
+
+    /* ── Manual distance ── */
+    .dist-manual { display: flex; gap: 10px; margin-top: 14px; }
+    .dist-field { flex: 1; }
+    .dist-field label {
+      font-size: 10px; font-weight: 700; color: #78716c;
+      display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .dist-field input {
+      width: 100%; padding: 10px 12px; border: 1.5px solid white;
+      border-radius: 10px; font-size: 13px; font-family: 'Inter', sans-serif;
+      outline: none; background: white;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+    .dist-field input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(249,115,22,0.1); }
+
+    /* ── Route summary ── */
+    .route-summary {
+      background: white; border: 1px solid #fcd34d;
+      border-radius: var(--radius-sm); padding: 14px 16px;
+      font-size: 12px; color: #92400e; margin-bottom: 14px;
+      line-height: 1.6; display: none;
+      box-shadow: var(--shadow-sm);
+    }
+    .route-summary.show { display: block; animation: slideDown 0.3s ease; }
+    .route-summary a {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 8px; font-size: 13px; color: #2563eb;
+      text-decoration: none; font-weight: 700;
+      background: #eff6ff; padding: 6px 14px; border-radius: 20px;
+      transition: all 0.2s ease;
+    }
+    .route-summary a:hover { background: #dbeafe; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Total Box ── */
+    .total-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-top: 8px;
+      box-shadow: 0 15px 40px rgba(15,23,42,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .total-box::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      background: rgba(249,115,22,0.15);
+      border-radius: 50%;
+    }
+    .total-box > * { position: relative; z-index: 1; }
+    .total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; margin-bottom: 8px; opacity: 0.8;
+    }
+    .total-row .val { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .total-divider { border-top: 1px solid rgba(255,255,255,0.12); margin: 14px 0; }
+    .total-final { display: flex; justify-content: space-between; align-items: center; }
+    .total-final span:first-child { font-size: 14px; font-weight: 600; opacity: 0.9; }
+    .total-final .amount {
+      font-size: 36px; font-weight: 900; letter-spacing: -1px;
+      background: linear-gradient(135deg, #f97316, #fbbf24);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .petbacker-section {
+      margin-top: 14px; padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .petbacker-section .pb-quote {
+      font-size: 22px; font-weight: 900;
+      background: linear-gradient(135deg, #a78bfa, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ── Formula tip ── */
+    .formula-tip {
+      background: var(--slate-50); border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm); padding: 12px 16px;
+      font-size: 11px; color: var(--slate-600); line-height: 1.7;
+      margin-top: 14px;
+    }
+    .formula-tip strong { color: var(--slate-800); font-size: 12px; }
+
+    /* ── Spinner ── */
+    .spinner {
+      display: inline-block; width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.25); border-top-color: white;
+      border-radius: 50%; animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 480px) {
+      body { padding: 12px; }
+      .header { padding: 24px 20px 20px; }
+      .body { padding: 20px; }
+      .header h1 { font-size: 19px; }
+      .total-final .amount { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- ── HEADER ── -->
+    <div class="header">
+      <div class="header-content">
+        <div class="logo-paw"><img src="logo.png" alt="My Pawcation"></div>
+        <div>
+          <h1>Pet Taxi Quote</h1>
+          <p>My Pawcation 毛孩度假屋</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BODY ── -->
+    <div class="body">
+      <!-- Pet Counters -->
+      <div class="section-label">🐶 Passengers</div>
+      <div class="pets-grid" id="dogs"></div>
+
+      <!-- Route -->
+      <div style="margin-top: 24px;">
+        <div class="section-label">📍 Route</div>
+        <div class="route-card">
+          <div class="base-badge">🏠 Endah Regal Sri Petaling</div>
+
+          <div class="route-summary" id="routeSummary"></div>
+
+          <div class="addr-group" id="pickupWrapper">
+            <label><span class="addr-dot pickup"></span> Pickup</label>
+            <input type="text" id="pickup" placeholder="e.g. Taman Midah" autocomplete="off">
+            <div class="autocomplete-dropdown" id="pickupDropdown"></div>
+          </div>
+
+          <div class="addr-group" id="dropoffWrapper">
+            <label><span class="addr-dot dropoff"></span> Drop-off</label>
+            <input type="text" id="dropoff" placeholder="e.g. Petaling Jaya" autocomplete="off">
+            <div class="autocomplete-dropdown" id="dropoffDropdown"></div>
+          </div>
+
+          <button class="btn-main" id="btnCalc" onclick="calculateDistance()">
+            🚗 Calculate Distance
+          </button>
+          <div id="calcMsg" class="calc-msg"></div>
+
+          <!-- Options -->
+          <div class="options-row">
+            <label class="option-chip">
+              <input type="checkbox" id="vetVisit" onchange="updateTotal()">
+              🏥 Vet Visit <span class="badge badge-vet">+RM20</span>
+            </label>
+            <label class="option-chip">
+              <input type="checkbox" id="petbackerMarkup" onchange="updateTotal()">
+              💜 PetBacker <span class="badge badge-pb">+25%</span>
+            </label>
+          </div>
+
+          <!-- Manual distance -->
+          <div class="dist-manual">
+            <div class="dist-field">
+              <label>Total KM</label>
+              <input type="number" id="distance" step="0.1" min="0" placeholder="Round trip">
+            </div>
+            <div class="dist-field">
+              <label>A→B In-between</label>
+              <input type="number" id="inBetweenDist" step="0.1" min="0" placeholder="Pickup→Dropoff">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total -->
+      <div class="total-box">
+        <div class="total-row"><span>Pet Charges</span><span class="val" id="petTotal">RM 0.00</span></div>
+        <div class="total-row"><span>Distance Fee (total <span id="distDisplay">0.00</span>km + in-between)</span><span class="val" id="distFee">RM 0.00</span></div>
+        <div class="total-row" id="vetRow" style="display:none;"><span>🏥 Vet Visit Surcharge</span><span class="val" id="vetFee">RM 0.00</span></div>
+        <div class="total-divider"></div>
+        <div class="total-final"><span>Total Price</span><span class="amount" id="grandTotal">RM 0.00</span></div>
+        <div id="petbackerSection" class="petbacker-section" style="display:none;">
+          <div class="total-row"><span>💜 25% Commission</span><span class="val" id="markupFee">RM 0.00</span></div>
+          <div class="total-row" style="margin-top:8px;">
+            <span style="font-weight:700;">Quote for PetBacker (÷0.75)</span>
+            <span class="pb-quote" id="finalQuote">RM 0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-tip">
+        💡 <strong>Formula:</strong> Pet charges + Distance Fee<br>
+        <strong>Distance Fee</strong> = Total round-trip km × RM1 + in-between (Pickup→Dropoff) × RM0.80<br>
+        Route: Base → Pickup → Drop-off → Base (round trip)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRICING = { small: 10, medium: 15, large: 20 };
+    const BASE_ADDRESS = 'Endah Regal, Sri Petaling, Kuala Lumpur, Malaysia';
+    const BASE_DISPLAY = 'Endah Regal Sri Petaling';
+    const SEARCH_REGION = 'Kuala Lumpur, Malaysia';
+
+    const counts = { small: 0, medium: 0, large: 0 };
+    let selectedPickup = null;
+    let selectedDropoff = null;
+    let searchTimeout = null;
+
+    const dogConfigs = [
+      { key: 'large', label: 'Large Dog', emoji: '🐕‍🦺', cssClass: 'large' },
+      { key: 'medium', label: 'Medium Dog', emoji: '🐕', cssClass: 'medium' },
+      { key: 'small', label: 'Small Dog', emoji: '🐶', cssClass: 'small' },
+    ];
+
+    // ── Road distance via OSRM ──
+    async function getRoadDistance(lat1, lon1, lat2, lon2) {
+      const url = `https://router.project-osrm.org/route/v1/driving/${lon1},${lat1};${lon2},${lat2}?overview=false`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error('Routing service unavailable');
+      const data = await resp.json();
+      if (!data.routes || !data.routes.length) throw new Error('No route found');
+      return data.routes[0].distance / 1000;
+    }
+
+    // ── Geocoding ──
+    async function searchAddress(query) {
+      let searchQuery = query;
+      if (!query.toLowerCase().includes('malaysia') && !query.toLowerCase().includes('selangor')) {
+        searchQuery = query + ', ' + SEARCH_REGION;
+      }
+      const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&limit=5&countrycodes=my&addressdetails=1`;
+      const resp = await fetch(url, { headers: { 'User-Agent': 'MyPawcationPetTaxi/1.0 (mypawcation.netlify.app)' } });
+      if (!resp.ok) return [];
+      return await resp.json();
+    }
+
+    // ── Autocomplete ──
+    function setupAutocomplete(inputId, dropdownId) {
+      const input = document.getElementById(inputId);
+      const dropdown = document.getElementById(dropdownId);
+      let activeIndex = -1;
+
+      input.addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        const val = this.value.trim();
+        if (val.length < 2) { dropdown.classList.remove('show'); return; }
+        searchTimeout = setTimeout(async () => {
+          const results = await searchAddress(val);
+          activeIndex = -1;
+          renderDropdown(dropdown, results, inputId, input);
+        }, 300);
+      });
+
+      input.addEventListener('keydown', function(e) {
+        const items = dropdown.querySelectorAll('.autocomplete-item');
+        if (!items.length || !dropdown.classList.contains('show')) return;
+
+        if (e.key === 'ArrowDown') { e.preventDefault(); activeIndex = Math.min(activeIndex + 1, items.length - 1); highlightItem(items, activeIndex); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); activeIndex = Math.max(activeIndex - 1, 0); highlightItem(items, activeIndex); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (activeIndex >= 0 && items[activeIndex]) items[activeIndex].click(); }
+        else if (e.key === 'Escape') { dropdown.classList.remove('show'); }
+      });
+
+      input.addEventListener('blur', () => { setTimeout(() => dropdown.classList.remove('show'), 150); });
+    }
+
+    function highlightItem(items, index) { items.forEach((item, i) => item.classList.toggle('active', i === index)); }
+
+    function renderDropdown(dropdown, results, inputId, input) {
+      if (!results.length) { dropdown.classList.remove('show'); return; }
+      dropdown.innerHTML = results.map((r, i) => {
+        const name = r.display_name.split(',')[0];
+        const rest = r.display_name.split(',').slice(1, 4).join(',').trim();
+        return `<div class="autocomplete-item" data-index="${i}"
+          data-lat="${r.lat}" data-lon="${r.lon}" data-display="${r.display_name.replace(/"/g, '&quot;')}"
+          onmousedown="selectAddress('${inputId}', '${r.lat}', '${r.lon}', '${r.display_name.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')">
+          <span class="pin">📍</span>
+          <span class="addr-text">${name}<small>${rest}</small></span></div>`;
+      }).join('');
+      dropdown.classList.add('show');
+    }
+
+    function selectAddress(inputId, lat, lon, display) {
+      const input = document.getElementById(inputId);
+      input.value = display.split(',')[0].trim();
+      const dropdown = inputId === 'pickup' ? 'pickupDropdown' : 'dropoffDropdown';
+      document.getElementById(dropdown).classList.remove('show');
+      const coordData = { lat: parseFloat(lat), lon: parseFloat(lon), display };
+      if (inputId === 'pickup') selectedPickup = coordData;
+      else selectedDropoff = coordData;
+    }
+
+    let computedDistFee = null;
+
+    // ── Calculate Distance ──
+    async function calculateDistance() {
+      const pickupInput = document.getElementById('pickup');
+      const dropoffInput = document.getElementById('dropoff');
+      const btn = document.getElementById('btnCalc');
+      const msg = document.getElementById('calcMsg');
+      const summary = document.getElementById('routeSummary');
+
+      const pickupText = pickupInput.value.trim();
+      const dropoffText = dropoffInput.value.trim();
+
+      if (!pickupText && !dropoffText) {
+        msg.innerHTML = '<div class="msg-bubble error">⚠️ Please enter at least one address</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Calculating...';
+      msg.innerHTML = '<div class="msg-bubble info">🔍 Looking up addresses...</div>';
+      summary.classList.remove('show');
+
+      try {
+        let pickupCoords = selectedPickup;
+        let dropoffCoords = selectedDropoff;
+
+        if (!pickupCoords && pickupText) {
+          const results = await searchAddress(pickupText);
+          if (!results.length) throw new Error(`Could not find: "${pickupText}". Try selecting from dropdown.`);
+          pickupCoords = { lat: parseFloat(results[0].lat), lon: parseFloat(results[0].lon), display: results[0].display_name };
+        }
+        if (!dropoffCoords && dropoffText) {
+          const results = await searchAddress(dropoffText);
+          if (!results.length) throw new Error(`Could not find: "${dropoffText}". Try selecting from dropdown.`);
+          dropoffCoords = { lat: parseFloat(results[0].lat), lon: parseFloat(results[0].lon), display: results[0].display_name };
+        }
+
+        if (!pickupCoords) pickupCoords = dropoffCoords;
+        if (!dropoffCoords) dropoffCoords = pickupCoords;
+
+        const baseResults = await searchAddress(BASE_ADDRESS);
+        if (!baseResults.length) throw new Error('Could not find base location');
+        const baseCoords = { lat: parseFloat(baseResults[0].lat), lon: parseFloat(baseResults[0].lon) };
+
+        msg.innerHTML = '<div class="msg-bubble info">🚗 Calculating road distances...</div>';
+        
+        const [roadLeg1, roadLeg2, roadLeg3] = await Promise.all([
+          getRoadDistance(baseCoords.lat, baseCoords.lon, pickupCoords.lat, pickupCoords.lon),
+          getRoadDistance(pickupCoords.lat, pickupCoords.lon, dropoffCoords.lat, dropoffCoords.lon),
+          getRoadDistance(dropoffCoords.lat, dropoffCoords.lon, baseCoords.lat, baseCoords.lon),
+        ]);
+
+        const roadTotal = roadLeg1 + roadLeg2 + roadLeg3;
+        const totalFee = (roadTotal * 1) + (roadLeg2 * 0.8);
+        computedDistFee = totalFee;
+
+        document.getElementById('distance').value = roadTotal.toFixed(2);
+        document.getElementById('inBetweenDist').value = roadLeg2.toFixed(2);
+
+        // Build route summary
+        const pickupName = pickupCoords.display ? pickupCoords.display.split(',')[0] : pickupText;
+        const dropoffName = dropoffCoords.display ? dropoffCoords.display.split(',')[0] : dropoffText;
+
+        // Build Google Maps URL
+        const mapsUrl = `https://www.google.com/maps/dir/${encodeURIComponent(BASE_ADDRESS)}/${encodeURIComponent(pickupCoords.display || pickupText)}/${encodeURIComponent(dropoffCoords.display || dropoffText)}/${encodeURIComponent(BASE_ADDRESS)}`;
+
+        summary.innerHTML = `
+          <div style="font-weight:700;margin-bottom:6px;">🗺️ Route Summary</div>
+          <div>🏠 Base → 📍 Pickup: <strong>${roadLeg1.toFixed(1)} km</strong></div>
+          <div>📍 Pickup → 🎯 Drop-off: <strong>${roadLeg2.toFixed(1)} km</strong></div>
+          <div>🎯 Drop-off → 🏠 Base: <strong>${roadLeg3.toFixed(1)} km</strong></div>
+          <div style="margin-top:6px;font-weight:700;">Total Round Trip: ${roadTotal.toFixed(1)} km</div>
+          <a href="${mapsUrl}" target="_blank">🗺️ View on Google Maps ↗</a>
+        `;
+        summary.classList.add('show');
+        msg.innerHTML = '<div class="msg-bubble success">✅ ' + roadTotal.toFixed(1) + 'km × RM1 + in-between RM' + (roadLeg2 * 0.8).toFixed(2) + ' = RM' + totalFee.toFixed(2) + '</div>';
+        updateTotal();
+      } catch (err) {
+        msg.innerHTML = `<div class="msg-bubble error">⚠️ ${err.message} You can enter distance manually below.</div>`;
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🚗 Calculate Distance';
+      }
+    }
+
+    // ── Dog Counters ──
+    function renderDogs() {
+      document.getElementById('dogs').innerHTML = dogConfigs.map(d => `
+        <div class="pet-card ${d.cssClass}">
+          <div class="pet-info">
+            <div class="pet-avatar">${d.emoji}</div>
+            <div>
+              <div class="pet-name">${d.label}</div>
+              <div class="pet-price">RM ${PRICING[d.key].toFixed(2)} / each</div>
+            </div>
+          </div>
+          <div class="counter">
+            <button class="minus" onclick="changeCount('${d.key}', -1)">−</button>
+            <div class="count" id="count-${d.key}">0</div>
+            <button class="plus" onclick="changeCount('${d.key}', 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeCount(key, delta) {
+      counts[key] = Math.max(0, counts[key] + delta);
+      document.getElementById('count-' + key).textContent = counts[key];
+      updateTotal();
+    }
+
+    function updateTotal() {
+      const petTotal = counts.small * PRICING.small + counts.medium * PRICING.medium + counts.large * PRICING.large;
+      const dist = parseFloat(document.getElementById('distance').value) || 0;
+      const inBetween = parseFloat(document.getElementById('inBetweenDist').value) || 0;
+      const distFee = computedDistFee !== null ? computedDistFee : (dist > 0 ? (dist * 1) + (inBetween * 0.8) : 0);
+      const isVet = document.getElementById('vetVisit').checked;
+      const vetFee = isVet ? 20 : 0;
+      const isPetbacker = document.getElementById('petbackerMarkup').checked;
+      const total = petTotal + distFee + vetFee;
+      const petbackerQuote = isPetbacker ? total / 0.75 : total;
+      const markup = isPetbacker ? petbackerQuote - total : 0;
+
+      document.getElementById('petTotal').textContent = 'RM ' + petTotal.toFixed(2);
+      document.getElementById('distDisplay').textContent = dist.toFixed(2);
+      document.getElementById('distFee').textContent = 'RM ' + distFee.toFixed(2);
+      document.getElementById('vetRow').style.display = isVet ? 'flex' : 'none';
+      document.getElementById('vetFee').textContent = 'RM ' + vetFee.toFixed(2);
+      document.getElementById('grandTotal').textContent = 'RM ' + total.toFixed(2);
+      document.getElementById('petbackerSection').style.display = isPetbacker ? 'block' : 'none';
+      document.getElementById('markupFee').textContent = 'RM ' + markup.toFixed(2);
+      document.getElementById('finalQuote').textContent = 'RM ' + petbackerQuote.toFixed(2);
+    }
+
+    // ── Init ──
+    document.getElementById('distance').addEventListener('input', function() {
+      computedDistFee = null;
+      updateTotal();
+    });
+    document.getElementById('inBetweenDist').addEventListener('input', function() {
+      computedDistFee = null;
+      updateTotal();
+    });
+    setupAutocomplete('pickup', 'pickupDropdown');
+    setupAutocomplete('dropoff', 'dropoffDropdown');
+    renderDogs();
+    updateTotal();
+  </script>
+</body>
+</html>
